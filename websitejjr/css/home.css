@@ -1,0 +1,831 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+:root {
+    --primary-color: #ff416c;
+    --primary-gradient: linear-gradient(90deg, #ff4b2b, #ff416c);
+    --bg-dark: #0f1115;
+    --bg-card: #181a20;
+    --bg-card-hover: #22252e;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Header & Navbar */
+header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 17, 21, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    gap: 20px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    max-width: 45px;
+    height: auto;
+    filter: drop-shadow(0 0 8px rgba(255, 65, 108, 0.4));
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.logo {
+    font-size: 1.6em;
+    color: #ffffff;
+    font-weight: 700;
+    margin: 0;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Search Bar */
+.topnav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #1e222d;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    padding: 6px 16px;
+    width: 280px;
+    transition: all 0.3s ease;
+}
+
+.topnav:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 12px rgba(255, 65, 108, 0.3);
+    width: 320px;
+}
+
+.topnav span {
+    color: var(--text-muted);
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.topnav input[type="text"] {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.95em;
+    width: 100%;
+}
+
+.topnav input[type="text"]::placeholder {
+    color: #64748b;
+}
+
+/* Navigation Links */
+.navigation {
+    display: flex;
+    align-items: center;
+}
+
+.navigation a {
+    position: relative;
+    font-size: 1em;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 25px;
+    transition: color 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--primary-color);
+}
+
+.navigation a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-color);
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.navigation a:hover::after,
+.navigation a.active::after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+.navigation a.active {
+    color: var(--primary-color);
+}
+
+.navigation .btnLog-popup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 20px;
+    font-size: 0.95em;
+    color: #ffffff !important;
+    font-weight: 600;
+    margin-left: 25px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+    transition: all 0.3s ease;
+}
+
+.navigation .btnLog-popup:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 65, 108, 0.5);
+    color: #ffffff;
+}
+
+/* Hero Carousel */
+.hero-carousel-section {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    background: #000;
+    overflow: hidden;
+}
+
+.carousel-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-slides {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.7s ease-in-out;
+    pointer-events: none;
+}
+
+.slide[data-active] {
+    opacity: 1;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.slide-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: brightness(0.65);
+}
+
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 17, 21, 0.95) 0%, rgba(15, 17, 21, 0.6) 50%, rgba(15, 17, 21, 0.3) 100%),
+                linear-gradient(0deg, rgba(15, 17, 21, 1) 0%, rgba(15, 17, 21, 0) 40%);
+    display: flex;
+    align-items: center;
+    padding: 0 60px;
+}
+
+.slide-content {
+    max-width: 600px;
+    z-index: 2;
+}
+
+.badge-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--primary-gradient);
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.slide-content h2 {
+    font-size: 2.5em;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.slide-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9em;
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.slide-meta .rating {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.slide-meta .rating i {
+    margin-right: 4px;
+}
+
+.slide-content p {
+    font-size: 0.95em;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.slide-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--primary-gradient);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.95em;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-watch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 65, 108, 0.6);
+    color: #ffffff;
+}
+
+.btn-watchlist {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    font-weight: 500;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-watchlist:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.carousel-control-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.2em;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.carousel-control-btn:hover {
+    background: var(--primary-color);
+    border-color: transparent;
+}
+
+.carousel-control-btn.prev {
+    left: 20px;
+}
+
+.carousel-control-btn.next {
+    right: 20px;
+}
+
+/* Genre Filter Chips */
+.genre-filter-section {
+    padding: 25px 50px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.genre-filter-section::-webkit-scrollbar {
+    display: none;
+}
+
+.genre-chip {
+    padding: 7px 18px;
+    background: #181a20;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-muted);
+    font-size: 0.88em;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.genre-chip:hover,
+.genre-chip.active {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3);
+}
+
+/* Sections & Headings */
+.content-section {
+    padding: 40px 50px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    color: var(--primary-color);
+    font-size: 0.9em;
+}
+
+.section-subtitle {
+    font-size: 0.9em;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Horizontal Carousel Slider */
+.slider-container-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.slider-carouselkonten {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 5px;
+    scrollbar-width: none;
+}
+
+.slider-carouselkonten::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(18, 22, 32, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.slider-nav-btn:hover {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-nav-btn.prev-btn {
+    left: -15px;
+}
+
+.slider-nav-btn.next-btn {
+    right: -15px;
+}
+
+/* Anime Card Component */
+.anime-card {
+    flex: 0 0 210px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+}
+
+.anime-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 65, 108, 0.5);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 65, 108, 0.2);
+}
+
+.card-thumb {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+}
+
+.card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.anime-card:hover .card-thumb img {
+    transform: scale(1.06);
+}
+
+.card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--primary-gradient);
+    color: #ffffff;
+    font-size: 0.75em;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.card-episode {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    font-size: 0.75em;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+}
+
+.card-play-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 17, 21, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 3;
+}
+
+.card-play-hover i {
+    font-size: 3em;
+    color: #ffffff;
+    filter: drop-shadow(0 0 10px rgba(255, 65, 108, 0.8));
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.anime-card:hover .card-play-hover {
+    opacity: 1;
+}
+
+.anime-card:hover .card-play-hover i {
+    transform: scale(1);
+}
+
+.card-info {
+    padding: 12px;
+}
+
+.card-info h6 {
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8em;
+    color: var(--text-muted);
+}
+
+.card-meta .rating {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+/* Grid Layout for Episodes */
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+}
+
+/* Banner Interaktif */
+.containerbanner {
+    padding: 20px 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.banner-box {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+}
+
+.banner-box img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85);
+}
+
+.banner-content {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 17, 21, 0.9) 0%, rgba(15, 17, 21, 0.3) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px;
+}
+
+.banner-content h3 {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.banner-content p {
+    font-size: 0.95em;
+    color: #cbd5e1;
+    margin-bottom: 15px;
+    max-width: 500px;
+}
+
+.btn-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: var(--primary-gradient);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+    width: fit-content;
+    box-shadow: 0 4px 12px rgba(255, 65, 108, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 65, 108, 0.6);
+    color: #ffffff;
+}
+
+/* Footer (.konten2) */
+.konten2 {
+    display: flex;
+    background-color: #12151c;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 50px 50px 30px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border-color);
+}
+
+.foot {
+    flex: 1 1 200px;
+}
+
+.foot h4 {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 18px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.foot h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+.foot ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.foot ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.92em;
+}
+
+.foot ul li i {
+    width: 18px;
+    color: var(--primary-color);
+}
+
+.foot a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.foot a:hover {
+    color: #ffffff;
+}
+
+/* Bottom Footer */
+footer {
+    background: #0d0f14;
+    color: #64748b;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.88em;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Responsivitas Mobile */
+@media (max-width: 992px) {
+    header {
+        padding: 15px 25px;
+        flex-wrap: wrap;
+    }
+    .topnav {
+        order: 3;
+        width: 100%;
+    }
+    .content-section, .genre-filter-section, .containerbanner {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+    .slide-content h2 {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 12px 18px;
+    }
+    .navigation a {
+        margin-left: 15px;
+        font-size: 0.9em;
+    }
+    .navigation .btnLog-popup {
+        margin-left: 12px;
+        padding: 6px 14px;
+        font-size: 0.85em;
+    }
+    .hero-carousel-section {
+        height: 420px;
+    }
+    .slide-overlay {
+        padding: 0 25px;
+    }
+    .slide-content h2 {
+        font-size: 1.6em;
+    }
+    .slide-content p {
+        font-size: 0.85em;
+        -webkit-line-clamp: 2;
+    }
+    .anime-card {
+        flex: 0 0 160px;
+    }
+    .card-thumb {
+        height: 220px;
+    }
+    .slider-nav-btn {
+        display: none;
+    }
+    .banner-box img {
+        height: 260px;
+    }
+    .banner-content {
+        padding: 0 20px;
+    }
+    .banner-content h3 {
+        font-size: 1.4em;
+    }
+    .konten2 {
+        gap: 30px;
+        padding: 35px 20px;
+    }
+}

@@ -1,0 +1,467 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('bgrsmi.webp') no-repeat center center fixed;
+    background-size: cover;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+    backdrop-filter: blur(10px);
+    background: rgba(18, 20, 26, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    max-width: 50px;
+    height: auto;
+    filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.4));
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.logo {
+    font-size: 1.8em;
+    color: #ffffff;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+}
+
+.navigation a {
+    position: relative;
+    font-size: 1.05em;
+    color: #f1f5f9;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 35px;
+    transition: color 0.3s;
+}
+
+.navigation a:hover {
+    color: #ff416c;
+}
+
+.navigation a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: #ff416c;
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.navigation a:hover::after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+.navigation .btnLog-popup {
+    width: 110px;
+    height: 42px;
+    background: transparent;
+    border: 2px solid #ff416c;
+    outline: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #ffffff;
+    font-weight: 600;
+    margin-left: 35px;
+    transition: all 0.3s ease;
+}
+
+.navigation .btnLog-popup:hover {
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Hero Portal (Landing View) */
+.hero-portal {
+    text-align: center;
+    max-width: 800px;
+    padding: 120px 20px 40px;
+    color: #ffffff;
+    z-index: 1;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hero-portal.hide-hero {
+    opacity: 0.15;
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+    color: #fed7aa;
+}
+
+.hero-portal h1 {
+    font-size: 2.8em;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+.hero-portal h1 span {
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-portal p {
+    font-size: 1.15em;
+    color: #cbd5e1;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    font-size: 1.05em;
+    box-shadow: 0 6px 20px rgba(255, 65, 108, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-hero-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 65, 108, 0.6);
+    color: #ffffff;
+}
+
+.btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 30px;
+    font-size: 1.05em;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.btn-hero-secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+
+/* Modal Popup Auth Wrapper */
+.wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 420px;
+    height: 480px;
+    background: rgba(18, 22, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(30px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.3s ease;
+    z-index: 100;
+}
+
+.wrapper.active-popup {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.wrapper.active {
+    height: 560px;
+}
+
+.wrapper .form-box {
+    width: 100%;
+    padding: 40px;
+}
+
+.wrapper .form-box.login {
+    transition: transform 0.25s ease;
+    transform: translateX(0);
+}
+
+.wrapper.active .form-box.login {
+    transition: none;
+    transform: translateX(-450px);
+}
+
+.wrapper .form-box.register {
+    position: absolute;
+    transition: none;
+    transform: translateX(450px);
+}
+
+.wrapper.active .form-box.register {
+    transition: transform 0.25s ease;
+    transform: translateX(0);
+}
+
+.wrapper .icon-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: #ff416c;
+    font-size: 1.8em;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 18px;
+    cursor: pointer;
+    z-index: 2;
+    transition: background 0.3s ease;
+}
+
+.wrapper .icon-close:hover {
+    background: #ff4b2b;
+}
+
+.form-box h2 {
+    font-size: 1.9em;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+    margin: 25px 0;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: #94a3b8;
+    font-weight: 500;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -5px;
+    color: #ff416c;
+    font-size: 0.85em;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    color: #ffffff;
+    font-weight: 500;
+    padding: 0 35px 0 5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: #94a3b8;
+    line-height: 50px;
+}
+
+.remember-forgot {
+    font-size: 0.88em;
+    color: #cbd5e1;
+    font-weight: 500;
+    margin: -10px 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remember-forgot label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.remember-forgot label input {
+    accent-color: #ff416c;
+    margin-right: 6px;
+}
+
+.remember-forgot a {
+    color: #ff416c;
+    text-decoration: none;
+}
+
+.remember-forgot a:hover {
+    text-decoration: underline;
+}
+
+/* Tombol Form - Perbaikan teks kontras dan animasi */
+.btn {
+    width: 100%;
+    height: 46px;
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.05em;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(255, 65, 108, 0.6);
+    color: #ffffff !important;
+}
+
+.login-register {
+    font-size: 0.9em;
+    color: #cbd5e1;
+    text-align: center;
+    font-weight: 500;
+    margin: 22px 0 5px;
+}
+
+.login-register p a {
+    color: #ff416c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-register p a:hover {
+    text-decoration: underline;
+}
+
+/* Responsivitas Mobile */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    .brand-logo {
+        max-width: 40px;
+    }
+
+    .logo {
+        font-size: 1.4em;
+    }
+
+    .navigation a {
+        margin-left: 15px;
+        font-size: 0.95em;
+    }
+
+    .navigation .btnLog-popup {
+        margin-left: 15px;
+        width: 85px;
+        height: 36px;
+        font-size: 0.9em;
+    }
+
+    .hero-portal h1 {
+        font-size: 2em;
+    }
+
+    .hero-portal p {
+        font-size: 1em;
+    }
+
+    .wrapper {
+        width: 90%;
+        max-width: 380px;
+    }
+}
